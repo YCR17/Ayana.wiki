@@ -132,5 +132,24 @@ swap and run the installer again.
 
 ## Releases
 
-Pushing a tag such as `v1.2.3` builds Ayana for Linux, macOS and Windows and publishes it with a
-`SHA256SUMS` file: https://github.com/YCR17/Ayana/releases. The installer reads the newest one.
+Pushing a tag such as `v1.2.3` builds Ayana for Linux, macOS and Windows and publishes it:
+https://github.com/YCR17/Ayana/releases. The installer reads the newest one.
+
+### Checking a download by hand
+
+Every file (`ayana_linux_amd64.tar.gz`, `ayana_windows_amd64.zip`, ...) has a checksum file next
+to it (`ayana_linux_amd64.tar.gz.sha256`), and `SHA256SUMS` lists them all. Put the file and its
+checksum file in one folder:
+
+```bash
+sha256sum -c ayana_linux_amd64.tar.gz.sha256          # Linux
+shasum -a 256 -c ayana_darwin_arm64.tar.gz.sha256     # macOS
+```
+
+```powershell
+# Windows: the two hashes must be the same
+(Get-FileHash .\ayana_windows_amd64.zip -Algorithm SHA256).Hash
+(Get-Content .\ayana_windows_amd64.zip.sha256).Split(' ')[0]
+```
+
+The installer does this check itself before it installs anything.
